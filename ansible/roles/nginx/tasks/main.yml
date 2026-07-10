@@ -1,0 +1,30 @@
+---
+- name: Install nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+- name: Deploy the demonstration web page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ nginx_document_root }}/index.html"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Validate the nginx configuration
+  ansible.builtin.command: nginx -t
+  changed_when: false
+
+- name: Check whether nginx is already running
+  ansible.builtin.command: pgrep -x nginx
+  register: nginx_process
+  changed_when: false
+  failed_when: false
+
+- name: Start nginx when it is not running
+  ansible.builtin.command: nginx
+  when: nginx_process.rc != 0
+  changed_when: true

@@ -1,0 +1,9 @@
+---
+- name: Validate and reload SSH
+  ansible.builtin.shell: |
+    set -o pipefail
+    /usr/sbin/sshd -t
+    pkill -HUP -x sshd
+  args:
+    executable: /bin/bash
+  changed_when: true

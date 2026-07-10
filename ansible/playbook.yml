@@ -1,0 +1,19 @@
+---
+- name: Configure the provisioned Linux resource
+  hosts: linux_lab
+  become: true
+  gather_facts: true
+
+  vars:
+    admin_public_key: "{{ lookup('file', playbook_dir + '/generated/ansible_key.pub') }}"
+
+  roles:
+    - role: common
+    - role: nginx
+
+  post_tasks:
+    - name: Verify nginx responds locally
+      ansible.builtin.uri:
+        url: http://127.0.0.1
+        status_code: 200
+        return_content: false

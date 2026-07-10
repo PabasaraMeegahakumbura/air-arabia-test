@@ -1,0 +1,3 @@
+---
+admin_user: opsadmin
+ssh_hardening_file: /etc/ssh/sshd_config.d/99-basic-hardening.conf

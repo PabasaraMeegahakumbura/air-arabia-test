@@ -1,0 +1,3 @@
+---
+nginx_document_root: /var/www/html
+nginx_page_title: Air Arabia Infrastructure Automation Demo

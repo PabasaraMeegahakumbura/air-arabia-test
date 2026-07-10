@@ -1,0 +1,4 @@
+container_name = "airarabia-linux-lab"
+ssh_port       = 2222
+nginx_port     = 8080
+admin_user     = "opsadmin"
